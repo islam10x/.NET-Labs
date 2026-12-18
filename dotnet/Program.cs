@@ -10,10 +10,17 @@ builder.Services.AddSingleton<ILoanStore, InMemoryLoanStore>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<LoanService>();
 
+builder.Services.AddValidation();
+builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<LoanConflictHandler>();
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi(); // /openapi/v1.json
+}
 
 app.UseExceptionHandler();
 app.UseStatusCodePages(); // empty 404s get a problem+json body too
@@ -41,3 +48,6 @@ app.MapLoans();
 app.Run();
 
 public record Greeting(string Message);
+
+// lets WebApplicationFactory<Program> in the test project see the entry point
+public partial class Program { }

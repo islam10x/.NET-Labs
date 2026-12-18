@@ -10,5 +10,5 @@ public record Loan(long Id, long BookId, long MemberId, DateTime LoanedAt, DateT
 }
 
 public record NewLoan(
-    [property: Range(1, long.MaxValue)] long BookId,
-    [property: Range(1, long.MaxValue)] long MemberId);
+    [property: Range(1, long.MaxValue, ErrorMessage = "bookId must be a positive id")] long BookId,
+    [property: Range(1, long.MaxValue, ErrorMessage = "memberId must be a positive id")] long MemberId);
