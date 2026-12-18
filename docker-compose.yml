@@ -1,0 +1,4 @@
+services:
+  library-dotnet:
+    build: ./dotnet
+    ports: ["8081:8080"]
