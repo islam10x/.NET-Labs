@@ -1,0 +1,5 @@
+### Hello from .NET
+GET http://localhost:8081/api/hello?name=Ada
+
+### Default name
+GET http://localhost:8081/api/hello
