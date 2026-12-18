@@ -3,7 +3,6 @@ using Library.Domain;
 
 namespace Library.Services;
 
-// singleton: one shared store for the whole app (like @ApplicationScoped in Lab 2)
 public class InMemoryBookStore : IBookStore
 {
     private readonly ConcurrentDictionary<long, Book> _books = new();

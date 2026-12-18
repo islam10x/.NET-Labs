@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Library.Tests;
 
-// the same 8 scenarios as the Lab 2 JUnit suite, but the app runs in memory (no server, no container)
 public class ContractTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly HttpClient _client = factory.CreateClient();

@@ -2,13 +2,11 @@ using Library.Domain;
 
 namespace Library.Services;
 
-// scoped: a new one per request, it only holds references to the singleton stores
 public class LoanService(IBookStore books, IMemberStore members, ILoanStore loans, TimeProvider clock)
 {
     public const int MaxActiveLoans = 3;
 
-    // all requests share the same stores, so two borrows of the same book
-    // at the same moment could both pass the "available" check -> lock it
+    // stores are shared, two borrows at the same time could both see the book as available
     private static readonly Lock BorrowLock = new();
 
     public Loan Borrow(long bookId, long memberId)

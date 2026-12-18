@@ -9,7 +9,6 @@ public static class LoanEndpoints
     {
         var g = app.MapGroup("/api/loans").WithTags("Loans");
 
-        // 404 / 409 are thrown by LoanService and turned into problem+json by the handlers
         g.MapPost("/", (NewLoan request, LoanService loans) =>
         {
             var loan = loans.Borrow(request.BookId, request.MemberId);

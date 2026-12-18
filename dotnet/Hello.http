@@ -3,56 +3,56 @@
 ### Hello from .NET
 GET {{base}}/api/hello?name=Ada
 
-### list books (empty at start)
+### all books
 GET {{base}}/api/books
 
-### create book -> 201 + Location
+### add a book
 POST {{base}}/api/books
 Content-Type: application/json
 
 {"title": "The Botany of Desire", "author": "Michael Pollan", "isbn": "9780375760396"}
 
-### blank title -> 400 problem+json
+### blank title (should be 400)
 POST {{base}}/api/books
 Content-Type: application/json
 
 {"title": "", "author": "x", "isbn": "9780375760396"}
 
-### get one book
+### book 1
 GET {{base}}/api/books/1
 
-### unknown book -> 404 problem+json
+### book that doesnt exist
 GET {{base}}/api/books/999
 
-### update book
+### edit book 1
 PUT {{base}}/api/books/1
 Content-Type: application/json
 
 {"title": "The Botany of Desire (2nd ed.)", "author": "Michael Pollan", "isbn": "9780375760396"}
 
-### create member
+### add a member
 POST {{base}}/api/members
 Content-Type: application/json
 
 {"name": "Ada Lovelace", "email": "ada@campus.edu"}
 
-### list members
+### all members
 GET {{base}}/api/members
 
-### borrow -> 201
+### borrow book 1
 POST {{base}}/api/loans
 Content-Type: application/json
 
 {"bookId": 1, "memberId": 1}
 
-### borrow the same book again -> 409
+### borrow it again (409)
 POST {{base}}/api/loans
 Content-Type: application/json
 
 {"bookId": 1, "memberId": 1}
 
-### return -> 200
+### return it
 POST {{base}}/api/loans/1/return
 
-### delete book -> 204
+### delete book 1
 DELETE {{base}}/api/books/1
