@@ -1,5 +1,58 @@
-### Hello from .NET
-GET http://localhost:8081/api/hello?name=Ada
+@base = http://localhost:8081
 
-### Default name
-GET http://localhost:8081/api/hello
+### Hello from .NET
+GET {{base}}/api/hello?name=Ada
+
+### list books (empty at start)
+GET {{base}}/api/books
+
+### create book -> 201 + Location
+POST {{base}}/api/books
+Content-Type: application/json
+
+{"title": "The Botany of Desire", "author": "Michael Pollan", "isbn": "9780375760396"}
+
+### blank title -> 400 problem+json
+POST {{base}}/api/books
+Content-Type: application/json
+
+{"title": "", "author": "x", "isbn": "9780375760396"}
+
+### get one book
+GET {{base}}/api/books/1
+
+### unknown book -> 404 problem+json
+GET {{base}}/api/books/999
+
+### update book
+PUT {{base}}/api/books/1
+Content-Type: application/json
+
+{"title": "The Botany of Desire (2nd ed.)", "author": "Michael Pollan", "isbn": "9780375760396"}
+
+### create member
+POST {{base}}/api/members
+Content-Type: application/json
+
+{"name": "Ada Lovelace", "email": "ada@campus.edu"}
+
+### list members
+GET {{base}}/api/members
+
+### borrow -> 201
+POST {{base}}/api/loans
+Content-Type: application/json
+
+{"bookId": 1, "memberId": 1}
+
+### borrow the same book again -> 409
+POST {{base}}/api/loans
+Content-Type: application/json
+
+{"bookId": 1, "memberId": 1}
+
+### return -> 200
+POST {{base}}/api/loans/1/return
+
+### delete book -> 204
+DELETE {{base}}/api/books/1
